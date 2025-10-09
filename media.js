@@ -1,17 +1,30 @@
 // media de notas escolar
+//obter a media a partir de um array
 
-notas(2,2)
+//0-59: F
+//60-69: D
+//70-79: C
+//80-89: B
+//90-100: A
 
-function notas(n1, n2) {
-    const passou = 6
-    const reprovou = 2
-    const refazer = 5
-    let media = (n1 + n2) / 2
-    if (media >= passou ) {
-        console.log('Parabens você passou, sua nota foi:', media)
-    } else if ( media <= reprovou) {
-        console.log('Sinto muito você reprovou, sua nota foi:', media)
-    } else {
-        console.log('Você ainda pode tentar denovo, sua nota foi:', media)
+const array = [70,70,80]
+
+console.log(mediaDoAluno(array)) // passando o arrey acima para a função como argumento
+
+function mediaDoAluno(notas) {  // parametro
+    const media = calcularMedia(notas)
+
+    if (media < 59 ) return 'F'
+    if (media < 69 ) return 'D'
+    if (media < 79 ) return 'C'
+    if (media < 89 ) return 'B'
+     return 'A'
+}
+
+function calcularMedia(array) {
+    let soma = 0 
+    for (let valor of array) {
+        soma += valor
     }
+    return media = soma/(array.length)
 }
